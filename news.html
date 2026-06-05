@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BSORIGINS - News</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* kecilkan button language */
+    .lang-btn-small{
+      padding:8px 18px;
+      font-size:12px;
+      border:1px solid orange;
+      background:transparent;
+      color:white;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .lang-btn-small:hover{
+      background:orange;
+      color:black;
+      box-shadow:0 0 10px orange;
+    }
+  </style>
+</head>
+
+<body>
+
+<section class="news-page">
+
+  <h1 class="neon-text"
+      data-my="BERITA & NOTA KEMAS KINI"
+      data-en="NEWS & PATCH NOTES">
+      NEWS & PATCH NOTES
+  </h1>
+
+  <div class="news-post">
+    <span class="news-date">05 JUN 2026</span>
+
+    <h2 data-my="NOTA KEMAS KINI v1.2"
+        data-en="PATCH NOTES v1.2">
+        PATCH NOTES v1.2
+    </h2>
+
+    <p data-my="• Peta Baharu: Desert Strike"
+       data-en="• New Map: Desert Strike">
+       • New Map: Desert Strike
+    </p>
+
+    <p data-my="• Imbangan Senjata Dikemaskini"
+       data-en="• Weapon Balance Updated">
+       • Weapon Balance Updated
+    </p>
+
+    <p data-my="• Kestabilan Server Dipertingkatkan"
+       data-en="• Improved Server Stability">
+       • Improved Server Stability
+    </p>
+  </div>
+
+  <div class="news-post">
+    <span class="news-date">28 MAY 2026</span>
+
+    <h2 data-my="NOTA KEMAS KINI v1.1"
+        data-en="PATCH NOTES v1.1">
+        PATCH NOTES v1.1
+    </h2>
+
+    <p data-my="• Pelarasan Kerosakan Senjata"
+       data-en="• Weapon Damage Adjustments">
+       • Weapon Damage Adjustments
+    </p>
+
+    <p data-my="• Masalah Matchmaking Telah Diperbaiki"
+       data-en="• Fixed Matchmaking Issues">
+       • Fixed Matchmaking Issues
+    </p>
+  </div>
+
+</section>
+
+<br>
+
+<div style="text-align:center; margin-bottom:40px;">
+  <a href="index.html" class="hero-btn play">BACK TO HOME</a>
+</div>
+
+<div style="text-align:center; margin-bottom:30px;">
+  <button onclick="setLang('my')" class="lang-btn-small" style="margin-right:10px;">
+    MY
+  </button>
+
+  <button onclick="setLang('en')" class="lang-btn-small">
+    EN
+  </button>
+</div>
+
+<script>
+function setLang(lang){
+  document.querySelectorAll("[data-my][data-en]").forEach(el=>{
+    const text = el.getAttribute("data-"+lang);
+    if(text) el.textContent = text;
+  });
+
+  localStorage.setItem("lang",lang);
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  setLang(localStorage.getItem("lang") || "en");
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - BS ORIGINS</title>
+  <meta name="theme-color" content="#ff9900">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav>
+  <h1 class="logo" data-my="BS ORIGINS" data-en="BS ORIGINS">
+    BS ORIGINS
+  </h1>
+
+  <div class="lang-switch">
+    <button onclick="setLang('my')">MY</button>
+    <button onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<!-- ================= REGISTER SECTION ================= -->
+<section class="game-section" style="padding-top:140px">
+
+  <h2 data-my="PENDAFTARAN AKAUN" data-en="ACCOUNT REGISTRATION">
+    ACCOUNT REGISTRATION
+  </h2>
+
+  <p style="max-width:600px;margin:15px auto 40px;opacity:.85"
+     data-my="Daftar akaun BS ORIGINS untuk mula bermain"
+     data-en="Register a BS ORIGINS account to start playing">
+    Register a BS ORIGINS account to start playing
+  </p>
+
+  <!-- REGISTER BOX -->
+  <div class="register-box" style="max-width:400px;margin:auto;padding:30px;border:1px solid #333;background:#111">
+    <form onsubmit="registerUser(event)">
+
+      <input type="text"
+             id="regUsername"
+             placeholder="Nama Pengguna"
+             data-my="Nama Pengguna"
+             data-en="Username"
+             required>
+
+      <input type="password"
+             id="regPassword"
+             placeholder="Kata Laluan"
+             data-my="Kata Laluan"
+             data-en="Password"
+             required>
+
+      <input type="email"
+             id="regEmail"
+             placeholder="Emel"
+             data-my="Emel"
+             data-en="Email"
+             required>
+
+      <div class="phone-row" style="display:flex;gap:10px;margin-top:10px">
+        <select id="regPhoneCode">
+          <option value="+60">🇲🇾 +60</option>
+          <option value="+65">🇸🇬 +65</option>
+          <option value="+62">🇮🇩 +62</option>
+          <option value="+66">🇹🇭 +66</option>
+          <option value="+63">🇵🇭 +63</option>
+        </select>
+
+        <input type="tel"
+               id="regPhoneNumber"
+               placeholder="Nombor Telefon"
+               data-my="Nombor Telefon"
+               data-en="Phone Number"
+               required>
+      </div>
+
+      <button type="submit"
+              class="hero-btn play"
+              style="width:100%;margin-top:12px"
+              data-my="DAFTAR AKAUN"
+              data-en="REGISTER ACCOUNT">
+        REGISTER ACCOUNT
+      </button>
+
+    </form>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="register-actions" style="margin-top:35px;display:flex;flex-direction:column;gap:15px;align-items:center">
+    <a href="login.html"
+       class="hero-btn download"
+       data-my="SUDAH ADA AKAUN? LOG MASUK"
+       data-en="ALREADY HAVE ACCOUNT? LOGIN">
+      ALREADY HAVE ACCOUNT? LOGIN
+    </a>
+
+    <a href="index.html"
+       class="hero-btn download"
+       data-my="← KEMBALI KE UTAMA"
+       data-en="← BACK TO HOME">
+      ← BACK TO HOME
+    </a>
+  </div>
+
+</section>
+
+<!-- ================= MUSIC ================= -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="soundback.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn">🔇 MUSIC</button>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+/* LANGUAGE */
+function setLang(lang) {
+  document.querySelectorAll("[data-my]").forEach(el => {
+    const text = el.getAttribute("data-" + lang);
+    if (el.tagName === "INPUT") {
+      el.placeholder = text;
+    } else {
+      el.textContent = text;
+    }
+  });
+  localStorage.setItem("lang", lang);
+}
+
+/* MUSIC */
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicBtn");
+music.volume = 0.35;
+
+let musicState = localStorage.getItem("music") || "off";
+
+document.addEventListener("click", () => {
+  if (musicState === "on") {
+    music.play().catch(()=>{});
+    btn.innerHTML = "🔊 MUSIC";
+  }
+}, { once:true });
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play().catch(()=>{});
+    btn.innerHTML = "🔊 MUSIC";
+    localStorage.setItem("music","on");
+    musicState = "on";
+  } else {
+    music.pause();
+    btn.innerHTML = "🔇 MUSIC";
+    localStorage.setItem("music","off");
+    musicState = "off";
+  }
+}
+
+/* REGISTER USER (simpan localStorage sementara) */
+function registerUser(e){
+  e.preventDefault();
+  const username = document.getElementById("regUsername").value.trim();
+  if(!username) return;
+
+  localStorage.setItem("playerLogin","true");
+  localStorage.setItem("playerName", username);
+
+  alert("Akaun berjaya didaftar! Log masuk sekarang.");
+  window.location.href="login.html";
+}
+
+/* INIT */
+document.addEventListener("DOMContentLoaded",()=>{
+  setLang(localStorage.getItem("lang") || "en");
+  if(musicState==="on") btn.innerHTML="🔊 MUSIC";
+});
+</script>
+
+</body>
+</html>

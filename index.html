@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BS ORIGINS</title>
+  <meta name="description" content="Official website for BS Origins">
+  <meta name="theme-color" content="#ff9900">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========================= NAVBAR ========================= -->
+<nav>
+  <div class="logo">
+    <img src="logoatas.png" alt="BS Logo">
+    <span class="logo-text">BSORIGINS</span>
+  </div>
+
+  <div class="nav-toggle" id="navToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+<ul id="navMenu">
+  <li><a href="#home" data-my="Utama" data-en="Home">Home</a></li>
+  <li><a href="news.html" data-my="Berita" data-en="News">News</a></li>
+  <li><a href="#screenshots" data-my="Skrin" data-en="Screenshots">Screenshots</a></li>
+  <li><a href="#system" data-my="Keperluan" data-en="System">System</a></li>
+</ul>
+  <div style="display:flex;gap:15px;align-items:center">
+    <strong style="color:orange;font-size:14px">
+      CASH: <span id="balance">0</span>
+    </strong>
+    <div class="lang-switch">
+      <button onclick="setLang('my')">MY</button>
+      <button onclick="setLang('en')">EN</button>
+    </div>
+    <button id="logoutBtn" onclick="logout()" style="display:none;background:#c0392b;color:#fff;border:none;padding:6px 12px;border-radius:4px;cursor:pointer">
+      LOGOUT
+    </button>
+  </div>
+</nav>
+
+
+<!-- ========================= HERO ========================= -->
+<section class="hero" id="home">
+  <div class="overlay">
+    <h1 class="neon-text" data-my="SELAMAT DATANG" data-en="WELCOME">WELCOME</h1>
+    <p data-my="Website ini dibuat sendiri" data-en="This website is self-made">Website ini dibuat sendiri</p>
+    <div class="hero-buttons">
+      <a href="login.html" class="hero-btn play" data-my="LOG MASUK" data-en="LOGIN">LOGIN</a>
+      <a href="download.html" class="hero-btn download" data-my="MUAT TURUN" data-en="DOWNLOAD">DOWNLOAD</a>
+      <a href="register.html" class="hero-btn download" data-my="DAFTAR AKAUN" data-en="REGISTER">REGISTER</a>
+    </div>
+
+
+<!-- ========================= SCREENSHOTS ========================= -->
+<section class="screenshots" id="screenshots">
+  <h2 data-my="TANGKAPAN SKRIN" data-en="SCREENSHOTS">SCREENSHOTS</h2>
+  <div class="slider">
+    <button class="slide-btn left" onclick="prevSlide()">❮</button>
+    <div class="slides">
+      <img src="slide1.jpeg" class="slide active">
+      <img src="slide2.jpeg" class="slide">
+      <img src="slide3.jpeg" class="slide">
+    </div>
+    <div class="dots">
+      <span class="dot active" onclick="goSlide(0)"></span>
+      <span class="dot" onclick="goSlide(1)"></span>
+      <span class="dot" onclick="goSlide(2)"></span>
+    </div>
+    <button class="slide-btn right" onclick="nextSlide()">❯</button>
+  </div>
+</section>
+
+<div id="fullscreenView" class="fullscreen-overlay" onclick="closeFullscreen()">
+  <img id="fullscreenImg">
+</div>
+
+<!-- ========================= SYSTEM REQUIREMENTS ========================= -->
+<section class="system-req" id="system">
+  <h2 data-my="KEPERLUAN SISTEM" data-en="SYSTEM REQUIREMENTS">
+    SYSTEM REQUIREMENTS
+  </h2>
+  
+  <div class="req-box">
+    
+    <div class="req">
+      <h3 data-my="MINIMUM" data-en="MINIMUM">MINIMUM</h3>
+      <ul>
+        <li><strong>OS:</strong> Windows 7 / 8 / 10 (64-bit)</li>
+        <li><strong>Processor:</strong> Intel Core 2 Duo E6600 / AMD Athlon X2 5000+</li>
+        <li><strong>Memory:</strong> 4 GB RAM</li>
+        <li><strong>Graphics:</strong> NVIDIA GeForce 8600 GT / ATI Radeon HD 2600 XT</li>
+        <li><strong>DirectX:</strong> Version 9.0c</li>
+        <li><strong>Network:</strong> Broadband Internet connection</li>
+        <li><strong>Storage:</strong> 5 GB available space</li>
+        <li><strong>Sound Card:</strong> DirectX Compatible Sound Device</li>
+      </ul>
+    </div>
+    
+    <div class="req">
+      <h3 data-my="DISYORKAN" data-en="RECOMMENDED">RECOMMENDED</h3>
+      <ul>
+        <li><strong>OS:</strong> Windows 10 / 11 (64-bit)</li>
+        <li><strong>Processor:</strong> Intel Core i3-4130 / AMD FX-4300</li>
+        <li><strong>Memory:</strong> 8 GB RAM</li>
+        <li><strong>Graphics:</strong> NVIDIA GeForce GTX 650 / AMD Radeon HD 7770</li>
+        <li><strong>DirectX:</strong> Version 11</li>
+        <li><strong>Network:</strong> Broadband Internet connection</li>
+        <li><strong>Storage:</strong> 10 GB available space</li>
+        <li><strong>Sound Card:</strong> DirectX Compatible Sound Device</li>
+      </ul>
+    </div>
+    
+  </div>
+</section>
+<!-- ========================= SCRIPT ========================= -->
+<script>
+/* ================= LANGUAGE ================= */
+function setLang(lang){
+  document.querySelectorAll("[data-my][data-en]").forEach(el=>{
+    const text = el.getAttribute("data-"+lang);
+    if(!text) return;
+    if(el.tagName==="LI" && el.closest(".patch-notes") && el.querySelector(".version")){
+      const v = el.querySelector(".version").textContent;
+      el.innerHTML = `<span class="version">${v}</span> ` + text.replace(v,"").trim();
+    }else{
+      el.textContent = text;
+    }
+  });
+  localStorage.setItem("lang",lang);
+}
+
+/* ================= LOGOUT ================= */
+function logout(){ localStorage.clear(); location.href="login.html"; }
+
+/* ================= MUSIC ================= */
+let music, musicBtn, unlocked=false;
+function toggleMusic(){
+  unlocked=true;
+  if(music.paused){
+    music.play().then(()=>{ musicBtn.textContent="🔊 MUSIC"; localStorage.setItem("music","on"); }).catch(()=>{});
+  }else{
+    music.pause();
+    musicBtn.textContent="🔇 MUSIC";
+    localStorage.setItem("music","off");
+  }
+}
+function unlockMusic(){
+  if(unlocked) return;
+  unlocked=true;
+  if(localStorage.getItem("music")==="on"){
+    music.play().catch(()=>{});
+    musicBtn.textContent="🔊 MUSIC";
+  }
+}
+
+/* ================= SLIDER ================= */
+let currentSlide=0,slides=[],dots=[];
+function showSlide(i){
+  slides.forEach((s,idx)=>{
+    s.classList.remove("active");
+    s.style.opacity="0";
+    dots[idx].classList.remove("active");
+  });
+  slides[i].classList.add("active");
+  slides[i].style.opacity="1";
+  dots[i].classList.add("active");
+}
+function nextSlide(){ currentSlide=(currentSlide+1)%slides.length; showSlide(currentSlide); }
+function prevSlide(){ currentSlide=(currentSlide-1+slides.length)%slides.length; showSlide(currentSlide); }
+function goSlide(i){ currentSlide=i; showSlide(i); }
+
+/* ================= FULLSCREEN ================= */
+let fullscreenView,fullscreenImg;
+function openFullscreen(img){
+  fullscreenImg.src=img.src;
+  fullscreenView.style.display="flex";
+  fullscreenImg.style.opacity="0";
+  setTimeout(()=>fullscreenImg.style.opacity="1",50);
+}
+function closeFullscreen(){ fullscreenView.style.display="none"; }
+
+/* ================= HAMBURGER MENU ================= */
+const navToggle=document.getElementById('navToggle');
+const navMenu=document.getElementById('navMenu');
+navToggle.addEventListener('click', ()=>{
+  navMenu.classList.toggle('show');
+  navToggle.classList.toggle('active');
+});
+
+/* ================= INIT ================= */
+document.addEventListener("DOMContentLoaded",()=>{
+  setLang(localStorage.getItem("lang")||"en");
+  slides=document.querySelectorAll(".slide");
+  dots=document.querySelectorAll(".dot");
+  showSlide(0);
+  setInterval(nextSlide,5000);
+  fullscreenView=document.getElementById("fullscreenView");
+  fullscreenImg=document.getElementById("fullscreenImg");
+  slides.forEach(img=>img.onclick=()=>openFullscreen(img));
+  music=document.getElementById("bgMusic");
+  musicBtn=document.getElementById("musicBtn");
+  music.volume=0.35;
+  document.addEventListener("click", unlockMusic, { once:true });
+  document.addEventListener("touchstart", unlockMusic, { once:true });
+  if(localStorage.getItem("music")==="on"){ musicBtn.textContent="🔊 MUSIC"; }
+});
+
+/* ================= LOADING SCREEN ================= */
+window.addEventListener("load",()=>{
+  setTimeout(()=>{ document.getElementById("loadingScreen").style.display="none"; },2500);
+});
+</script>
+
+</body>
+</html>
